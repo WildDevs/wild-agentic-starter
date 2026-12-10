@@ -7,7 +7,7 @@ as releases and announced in the changelog.
 
 ## Reporting a vulnerability
 
-Report security issues privately to ray@wild-devs.net. Do not open a public
+Report security issues privately to <ray@wild-devs.net>. Do not open a public
 issue for a vulnerability.
 
 What to include:
