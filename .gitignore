@@ -1,0 +1,31 @@
+# Environment and secrets (AGENTS.md R2)
+.env
+.env.*
+!.env.example
+
+# Personal agent instruction files (shared rules live in AGENTS.md)
+CLAUDE.local.md
+QWEN.local.md
+.qwen/
+.claude/settings.local.json
+.gemini/settings.json
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime state and logs
+data/
+logs/
+*.log
+
+# Editors and OS
+.idea/
+.DS_Store
+Thumbs.db

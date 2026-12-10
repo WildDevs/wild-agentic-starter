@@ -1,0 +1,18 @@
+# Wild Agentic Starter: template hygiene checks.
+# One job per check; both run in the pinned node image.
+
+stages:
+  - lint
+
+default:
+  image: node:24
+
+markdownlint:
+  stage: lint
+  script:
+    - npx --yes markdownlint-cli2 "**/*.md"
+
+template-check:
+  stage: lint
+  script:
+    - bash scripts/lint-template.sh

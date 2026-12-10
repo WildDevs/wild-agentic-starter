@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Wild Devs community
+    url: https://wild-devs.net
+    about: Questions and discussion outside issues
+  - name: Security policy
+    url: https://github.com/<owner>/<repo>/blob/main/SECURITY.md
+    about: Report vulnerabilities privately

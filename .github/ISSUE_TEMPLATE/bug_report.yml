@@ -1,0 +1,47 @@
+name: Bug report
+description: Something behaves incorrectly
+title: "fix: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The issue is the task description (docs/rules/09-issues.md). State
+        the acceptance criteria precisely: they are what a fix is measured
+        against.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, tool or agent, versions, commit
+      placeholder: e.g. Linux, Claude Code 2.x, commit a1b2c3d
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current behavior
+      description: What happens today, with the exact command or steps if applicable
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen instead
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal ordered steps an agent can follow to reproduce the defect
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checkable outcomes that prove the fix, including the regression test expectation
+    validations:
+      required: true

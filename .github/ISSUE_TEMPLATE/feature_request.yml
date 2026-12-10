@@ -1,0 +1,38 @@
+name: Feature request
+description: Propose a new capability
+title: "feat: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The issue is the task description (docs/rules/09-issues.md).
+        Acceptance criteria decide when the feature is done.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What cannot be done today and why it matters
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should change and how it fits the repository structure
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checkable outcomes that prove the feature, including test expectations
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: "Optional: options that were rejected and why"
+    validations:
+      required: false
