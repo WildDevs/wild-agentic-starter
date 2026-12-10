@@ -47,29 +47,31 @@ skipped with a warning. The full adoption checklist is in
 
 ## Repository structure
 
-    AGENTS.md                        Binding rules (R1-R10) and Definition of Done
-    CLAUDE.md / GEMINI.md / QWEN.md  Bridge files: import AGENTS.md only
-    CONVENTIONS.md                   Aider conventions pointer
-    docs/
-      01_getting_started.md          Adoption and rebranding steps
-      02_conventions.md              Decisions the project should make
-      rules/                         11 topic files with the binding rules (WD-<n>.<m>)
-      ai/tool-matrix.md              Which agent reads which file (living document)
-      adr/                           Architecture decision records
-    .github/
-      copilot-instructions.md        Copilot entry point, tool-specific notes only
-      instructions/                  Path-scoped rules (applyTo)
-      prompts/                       Reusable agent workflows
-      ISSUE_TEMPLATE/                Bug and feature forms
-      PULL_REQUEST_TEMPLATE.md       PR checklist tied to the Definition of Done
-      workflows/lint.yml             markdownlint, link check, template self-check
-    .gitlab-ci.yml                  GitLab CI hygiene checks
-    .gitlab/                        GitLab issue and merge request templates
-    .gitea/                         Gitea Actions workflow, issue and PR templates
-    scripts/
-      setup.sh                       Interactive setup and rebranding (Linux/macOS)
-      setup.ps1                      Interactive setup and rebranding (Windows)
-      lint-template.sh               Structural self-check (CI and local)
+```text
+AGENTS.md                        Binding rules (R1-R10) and Definition of Done
+CLAUDE.md / GEMINI.md / QWEN.md  Bridge files: import AGENTS.md only
+CONVENTIONS.md                   Aider conventions pointer
+docs/
+  01_getting_started.md          Adoption and rebranding steps
+  02_conventions.md              Decisions the project should make
+  rules/                         11 topic files with the binding rules (WD-<n>.<m>)
+  ai/tool-matrix.md              Which agent reads which file (living document)
+  adr/                           Architecture decision records
+.github/
+  copilot-instructions.md        Copilot entry point, tool-specific notes only
+  instructions/                  Path-scoped rules (applyTo)
+  prompts/                       Reusable agent workflows
+  ISSUE_TEMPLATE/                Bug and feature forms
+  PULL_REQUEST_TEMPLATE.md       PR checklist tied to the Definition of Done
+  workflows/lint.yml             markdownlint, link check, template self-check
+.gitlab-ci.yml                  GitLab CI hygiene checks
+.gitlab/                        GitLab issue and merge request templates
+.gitea/                         Gitea Actions workflow, issue and PR templates
+scripts/
+  setup.sh                       Interactive setup and rebranding (Linux/macOS)
+  setup.ps1                      Interactive setup and rebranding (Windows)
+  lint-template.sh               Structural self-check (CI and local)
+```
 
 ## Agent support
 
