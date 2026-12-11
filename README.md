@@ -1,49 +1,129 @@
 # Wild Agentic Starter
 
-Agentic starter kit for projects. Copy it into a new or existing project
-directory, run one setup wizard, and the repository is agent-ready from the
-first commit: one binding ruleset for every major coding agent, issue and
-merge-request templates aligned with it, prompt files for the common
-workflows, and CI hygiene for GitHub, GitLab and Gitea.
+[![lint](https://github.com/WildDevs/wild-agentic-starter/actions/workflows/lint.yml/badge.svg)](https://github.com/WildDevs/wild-agentic-starter/actions/workflows/lint.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.wild-devs.net)
 
-## What is inside
+One ruleset that every coding agent reads. Copy this kit into a project, run
+the setup wizard, and `AGENTS.md` becomes the source of truth for how agents
+plan, code, review and ship. Tools whose native file suppresses `AGENTS.md`
+get a bridge, every supported forge gets matching issue and pull-request
+templates, and the rules stay in one place.
 
-- One source of truth: `AGENTS.md` at the repository root, read natively by
-  nearly every coding agent. No duplicated rules anywhere.
-- Bridge files for the tools whose native file suppresses `AGENTS.md`:
-  `CLAUDE.md` (Claude Code), `GEMINI.md` (Gemini CLI), `QWEN.md` (Qwen Code),
-  `CONVENTIONS.md` (Aider) and `.github/copilot-instructions.md` (GitHub
-  Copilot). Each one imports `AGENTS.md` and adds tool-specific notes only.
-- Reusable prompt files for common workflows under `.github/prompts/`.
-- Issue and merge-request templates (GitHub forms, GitLab and Gitea
-  markdown) aligned with the Definition of Done in `AGENTS.md`.
-- CI hygiene for three forges (GitHub Actions, GitLab CI, Gitea Actions):
-  markdownlint, link check, template self-check.
-- Interactive setup scripts for "clone and go": `scripts/setup.sh`
-  (Linux/macOS) and `scripts/setup.ps1` (Windows PowerShell). They rebrand
-  the template and fill the project facts.
+Built by [Wild Devs](https://wild-devs.net). Questions and feedback are welcome
+in the [Discord](https://discord.wild-devs.net); contributions start with
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Quick start
 
-```bash
-# New project: copy the kit into an empty directory
-git clone <your-fork-url> /tmp/wild-agentic-starter
-cp -r /tmp/wild-agentic-starter/. <new-project>/
-cd <new-project>
-./scripts/setup.sh                        # Windows PowerShell: .\scripts\setup.ps1
+You need Git and Bash on Linux/macOS, or PowerShell on Windows. The kit has no
+application runtime and no dependencies to install.
 
-# Existing project: add the kit without overwriting your files
-cp -rn /tmp/wild-agentic-starter/. <your-project>/
-cd <your-project>
+### New project
+
+```bash
+git clone https://github.com/WildDevs/wild-agentic-starter.git /tmp/wild-agentic-starter
+mkdir -p my-project
+cp -r /tmp/wild-agentic-starter/. my-project/
+cd my-project
 ./scripts/setup.sh
 ```
 
-The setup asks for the project name, slug, copyright holder, rule ID prefix,
-GitHub owner and the project commands, then writes them into `AGENTS.md`,
-`docs/02_conventions.md`, `CODEOWNERS` and the issue-template links. It adds
-and fills, it never overwrites: files modified outside the template are
-skipped with a warning. The full adoption checklist is in
+### Existing project
+
+```bash
+git clone https://github.com/WildDevs/wild-agentic-starter.git /tmp/wild-agentic-starter
+cp -rn /tmp/wild-agentic-starter/. .
+./scripts/setup.sh
+```
+
+`cp -rn` adds new files but leaves existing files untouched. The setup then
+fills only the values it owns. On Windows, copy the folder contents and run
+`.\scripts\setup.ps1`.
+
+The wizard asks for the project name, slug, copyright holder, rule ID prefix,
+GitHub owner and project commands. It writes those facts into `AGENTS.md`,
+`docs/02_conventions.md`, `CODEOWNERS` and the issue-template links. Files that
+were changed outside the template are skipped with a warning, never
+overwritten.
+
+Verify the structure after setup:
+
+```bash
+bash scripts/lint-template.sh
+```
+
+The full adoption checklist and a dry-run description are in
 [docs/01_getting_started.md](docs/01_getting_started.md).
+
+## Why this exists
+
+Every coding agent wants its own instruction file. Claude Code reads
+`CLAUDE.md`, Gemini CLI reads `GEMINI.md`, Copilot reads its own instructions,
+and most other tools read `AGENTS.md`. Teams copy the same rules into several
+files, then change one and forget the others. Reviews become inconsistent
+because each agent sees a different version of the truth.
+
+This kit keeps one binding ruleset in `AGENTS.md` and makes every other entry
+point a bridge to it. The bridge files add only tool-specific notes; they never
+restate a rule. Issue forms, pull-request templates and CI checks are tied to
+the same Definition of Done, so the workflow around the code matches the rules
+inside it.
+
+## What it makes easier
+
+| Problem | What this kit gives you |
+| --- | --- |
+| Each agent behaves differently | One `AGENTS.md` source, imported by every bridge |
+| Rules drift across tools | Stable rule IDs and a single review surface |
+| New project needs agent setup | One copy command plus one interactive wizard |
+| Existing project cannot be disturbed | Additive copy and non-destructive setup |
+| GitHub, GitLab and Gitea diverge | Matching templates and CI hygiene for all three |
+| Reviews ignore the rules | Issue and PR templates tied to the Definition of Done |
+| Adding another agent is guesswork | A tool matrix and a documented procedure for new tools |
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["AGENTS.md<br/>binding rules + Definition of Done"]
+  B["Native readers<br/>Codex, Cursor, Copilot agents,<br/>opencode, Zed, Warp and more"]
+  C["Bridge files<br/>Claude Code, Gemini CLI,<br/>Qwen Code, Aider, Copilot"]
+  D["Forge layer<br/>issue/PR templates,<br/>CODEOWNERS, CI hygiene"]
+  E["Same behaviour<br/>across tools and forges"]
+
+  A --> B
+  A --> C
+  A --> D
+  B --> E
+  C --> E
+  D --> E
+```
+
+The root file is the contract. Bridges translate it for tools whose native
+file suppresses `AGENTS.md`. The forge layer turns the contract into review
+questions, issue fields and automated checks.
+
+## What is inside
+
+- **One source of truth:** `AGENTS.md` at the repository root, read natively by
+  nearly every coding agent. No duplicated rules.
+- **Bridge files:** `CLAUDE.md` (Claude Code), `GEMINI.md` (Gemini CLI),
+  `QWEN.md` (Qwen Code), `CONVENTIONS.md` (Aider) and
+  `.github/copilot-instructions.md` (GitHub Copilot). Each imports
+  `AGENTS.md` and adds only tool-specific notes.
+- **Path-scoped instructions:** reusable rules under `.github/instructions/`
+  for files and areas that need extra context.
+- **Prompt files:** ready-made workflows under `.github/prompts/` for bug
+  fixes, features, reviews and releases.
+- **Forge templates:** GitHub issue forms, a pull-request template, CODEOWNERS
+  and Dependabot; GitLab issue and merge-request templates; Gitea issue and PR
+  templates.
+- **CI hygiene:** markdownlint, link checking and a structural self-check for
+  GitHub Actions, GitLab CI and Gitea Actions.
+- **Setup for clone and go:** `scripts/setup.sh` for Linux/macOS and
+  `scripts/setup.ps1` for Windows. They rebrand the kit and fill the project
+  facts without touching unrelated files.
 
 ## Repository structure
 
@@ -78,43 +158,65 @@ scripts/
 Read natively by: OpenAI Codex, Cursor (Grok Build), GitHub Copilot agents,
 Windsurf/Devin Desktop, Devin, Google Jules, Antigravity, opencode, Zed, Warp,
 Amp, Augment Code, goose, Cline, Kilo Code, Kiro, Factory Droid, JetBrains
-Junie, Qwen Code, Aider (manual load) and more.
+Junie, Qwen Code and more.
 
-Bridged by the files above: Claude Code, Gemini CLI, Qwen Code, Aider, GitHub
-Copilot. The full matrix, the precedence traps and the procedure for adding a
-new tool live in [docs/ai/tool-matrix.md](docs/ai/tool-matrix.md).
+Bridged by the files above: Claude Code, Gemini CLI, Qwen Code, Aider and
+GitHub Copilot. The full matrix, precedence traps and the procedure for adding
+a new tool live in [docs/ai/tool-matrix.md](docs/ai/tool-matrix.md).
+
+If a tool is not in the matrix, start with `AGENTS.md` support and add a bridge
+only when the tool ignores the root file. The goal is one source, not one file
+per tool.
 
 ## Forge support
 
-The kit ships a layer for each of the three major forges; only the layer of
-the host the project lives on activates, the others sit unused and can be
-deleted.
+The kit ships a layer for each of the three major forges. Only the layer of the
+host the project lives on activates; the others sit unused and can be deleted.
 
-- GitHub: Actions workflow, issue forms, pull request template, Dependabot,
-  CODEOWNERS, Copilot prompt files.
-- GitLab: `.gitlab-ci.yml`, issue and merge request templates.
-- Gitea: Actions workflow, issue and pull request templates.
+- **GitHub:** Actions workflow, issue forms, pull-request template, Dependabot,
+  CODEOWNERS and Copilot prompt files.
+- **GitLab:** `.gitlab-ci.yml`, issue and merge-request templates.
+- **Gitea:** Actions workflow, issue and pull-request templates.
 
-## Rules
+## The rules
 
-The binding rules live in [AGENTS.md](AGENTS.md), the auto-loaded entry
-point for coding agents, and in the eleven topic files under
-[docs/rules/](docs/rules/) with stable IDs `WD-<n>.<m>`. The bridge files
-never restate a rule.
+The binding rules live in [AGENTS.md](AGENTS.md), the auto-loaded entry point
+for coding agents, and in the topic files under [docs/rules/](docs/rules/) with
+stable IDs `WD-<n>.<m>`. The bridge files never restate a rule.
 
-## Community
+The rule set covers the decisions that usually drift first: planning and
+scope, repository hygiene, testing, error handling, security, dependencies,
+documentation, review and release. The Definition of Done is part of the same
+contract, so an agent can tell when work is actually finished.
 
-Wild Agentic Starter is maintained by Wild Devs. Questions, ideas and feedback
-are welcome: join the community at <https://wild-devs.net> or open an issue or
-pull request right here.
+## After setup
 
-## Contributing
+The wizard fills the project facts and leaves you with:
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Changes follow the workflow in
-`AGENTS.md` and must satisfy its Definition of Done.
+- a project-specific `AGENTS.md` with commands, ownership and conventions
+- a filled `docs/02_conventions.md` and `CODEOWNERS`
+- issue-template links that point at the right repository
+- the bridge files still importing the root rules
+- CI checks ready to run on the first push
+
+Nothing is generated at runtime and there is no dependency to keep updated.
+
+## Updating an adopted project
+
+This is a copied kit, not a package. Updates are deliberate merges, not an
+automatic upgrade. Compare the relevant template files or commits with your
+project, keep your project facts, and merge only the rule or workflow changes
+you want. The stable rule IDs and the changelog make that comparison
+understandable.
+
+## Community and contributing
+
+Built by [Wild Devs](https://wild-devs.net). Join the
+[Discord](https://discord.wild-devs.net) for questions, feedback and show and
+tell. Contributions are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md), then
+look for [good first issues](https://github.com/WildDevs/wild-agentic-starter/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+or open an issue with a concrete use case.
 
 ## License
 
-[MIT](LICENSE) - fork it, use it, improve it via pull requests.
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[MIT](LICENSE). Fork it, use it, improve it through pull requests.
