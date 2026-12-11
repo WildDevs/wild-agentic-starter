@@ -1,9 +1,9 @@
 # Wild Agentic Starter: template hygiene checks.
-# Mirrors .github/workflows/lint.yml and .gitlab-ci.yml: same checks, same
+# Mirrors .github/workflows/ci.yml and .gitlab-ci.yml: same checks, same
 # pinned node image. The runner must offer `ubuntu-latest`; the container
 # image overrides the runner default.
 
-name: lint
+name: ci
 
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
     container: node:24-trixie
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
       - name: Markdown lint
         run: npx --yes markdownlint-cli2 "**/*.md"
 
@@ -31,6 +31,6 @@ jobs:
     container: node:24-trixie
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
       - name: Template self-check
         run: bash scripts/lint-template.sh

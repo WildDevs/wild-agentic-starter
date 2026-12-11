@@ -22,7 +22,7 @@ required=(
   .gitlab/issue_templates/bug.md
   .gitlab/issue_templates/feature.md
   .gitlab/merge_request_templates/default.md
-  .gitea/workflows/lint.yml
+  .gitea/workflows/ci.yml
   .gitea/ISSUE_TEMPLATE/bug.md
   .gitea/ISSUE_TEMPLATE/feature.md
   .gitea/PULL_REQUEST_TEMPLATE.md

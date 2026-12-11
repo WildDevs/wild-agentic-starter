@@ -1,6 +1,6 @@
 # Wild Agentic Starter
 
-[![lint](https://github.com/WildDevs/wild-agentic-starter/actions/workflows/lint.yml/badge.svg)](https://github.com/WildDevs/wild-agentic-starter/actions/workflows/lint.yml)
+[![ci](https://github.com/WildDevs/wild-agentic-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/WildDevs/wild-agentic-starter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.wild-devs.net)
 
@@ -143,7 +143,7 @@ docs/
   prompts/                       Reusable agent workflows
   ISSUE_TEMPLATE/                Bug and feature forms
   PULL_REQUEST_TEMPLATE.md       PR checklist tied to the Definition of Done
-  workflows/lint.yml             markdownlint, link check, template self-check
+  workflows/ci.yml               markdownlint, link check, template self-check
 .gitlab-ci.yml                  GitLab CI hygiene checks
 .gitlab/                        GitLab issue and merge request templates
 .gitea/                         Gitea Actions workflow, issue and PR templates
