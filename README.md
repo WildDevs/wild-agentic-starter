@@ -1,8 +1,16 @@
 # Wild Agentic Starter
 
-[![ci](https://github.com/WildDevs/wild-agentic-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/WildDevs/wild-agentic-starter/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Discord](https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.wild-devs.net)
+<div align="center">
+
+<img src="docs/assets/hero-agentic.svg" alt="Wild Agentic Starter banner" width="900">
+
+<p><strong>One ruleset. Every agent.</strong></p>
+
+<a href="https://github.com/WildDevs/wild-agentic-starter/actions/workflows/ci.yml"><img src="https://github.com/WildDevs/wild-agentic-starter/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+<a href="https://discord.wild-devs.net"><img src="https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
+
+</div>
 
 One ruleset that every coding agent reads. Copy this kit into a project, run
 the setup wizard, and `AGENTS.md` becomes the source of truth for how agents
@@ -208,6 +216,16 @@ automatic upgrade. Compare the relevant template files or commits with your
 project, keep your project facts, and merge only the rule or workflow changes
 you want. The stable rule IDs and the changelog make that comparison
 understandable.
+
+## Wild Starters
+
+Part of the Wild Devs starter series. Each starter is independent, copyable and
+owned by the project that uses it.
+
+- [Wild Agentic Starter](https://github.com/WildDevs/wild-agentic-starter) - one ruleset that every coding agent reads.
+- [Wild Node Starter](https://github.com/WildDevs/wild-node-starter) - a production-minded Node.js and TypeScript stack.
+- [Wild Node MCP Starter](https://github.com/WildDevs/wild-node-mcp-starter) - a secure TypeScript MCP server.
+- [Wild Python MCP Starter](https://github.com/WildDevs/wild-python-mcp-starter) - a secure Python MCP server.
 
 ## Community and contributing
 
